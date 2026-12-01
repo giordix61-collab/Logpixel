@@ -1,19 +1,22 @@
-name: Build APK
+name: name: Build APK
 on: [push, workflow_dispatch]
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -q PixelLogCam.zip
+      - name: Estrai progetto
+        run: unzip -q PixelLogCam.zip && ls -la PixelLogCam
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
       - name: Compila APK
         working-directory: PixelLogCam
-        run: chmod +x gradlew && ./gradlew assembleDebug --stacktrace
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: PixelLogCam-apk
