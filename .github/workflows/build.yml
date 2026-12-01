@@ -5,8 +5,80 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Estrai progetto
-        run: unzip -q PixelLogCam.zip && ls -la PixelLogCam
+        with:
+          fetch-depth: 0
+      - name: Prepara progetto con correzioni
+        run: |
+          git show b195e87:PixelLogCam.zip > progetto.zip
+          unzip -q progetto.zip
+          base64 -d > fix.patch.gz <<'FINE'
+          H4sICOnADmsCA2ZpeC5wYXRjaAC9Wtty20YSfV5/xZhlJ4AJgiB1Z2LLFEVdKpSppRgnrpRLNQKG
+          5EQgBgEGohRF37Gv+w37su+bH9vuGYC4kJa9tjd6kHDp6enpPn2FPD6ZkEaUvCHC95rn/Jb5AzHt
+          0XmThmEzjtzmnPKg+Su9oU1XzJu+mLrwMkTC5hm86rqS33B5Z19LErDFF7J40mg0voIkf2s77e1G
+          q9Vo75F2q9Pe6rTbtpP9kLrTcpwn9Xr9K0icbtVuOC3S2ui0djutjZWtXr8mjdbWnrVD6vin1Sav
+          Xz8h2Q+fECNigcciFpGnL0mQ+L5JIiaTKMipbqhPJAsOuCQvScyk5ME0ttMn33yTP3KFx1zy8iXp
+          4YV90n/bw/cj5ooI9rDjJAxFJOOxWmqY+RZLIV6SY3+U3hh6C4vIGY9Nm/qxIPdPGqTww6UdRuyG
+          s8VpAGKM+HSGQhp72+QFMI1FErkstj0ehz69O2My4i7csiAGHZq2FKcBylEv8sTjesDkY8vLqx6V
+          xPvAVs0m8b/l8zmd8oCRWFIiI0quaAS/QVks4iJihBEeTPS1RQAVeE8OfOpe40KXAHxYRB8VZyxC
+          FGar/YgwlSUHQkoxx1U724+vStUzEpJKLgJYUnlyyKZFYz/kl2ESz7S5z2lE53EZE76g3iCR+BRx
+          vNnas/ZIfbO9abWcJY7DiN9QycgkCciEM98zQgpwkh0yAKXSaEDvRAIgumZ3HXIBFgymoEUaomD5
+          AxH0fO5ed4hhksYr8mPApQlgK/vADRxtzG7lW9CRkYIyDP27IiH+TCOKPopg1ld2r/9m3B+VsQs6
+          PqeeB9sbXmi0HNMijkWWlxU9l6l3lsQ7a2jn9BbPHoMA7bJkCAU4QE/4IjKmLL0YgefCX3DpW3mJ
+          Acg0y6Liiwv+OwOGra1JebPiu81JeTt5F7IJdfHdOL203YiBuYxaTIO4EQOsJw1XBOhTzKtZOd3B
+          cHBorkg/1HYa8BiCA8SL+8xyYLeHyuZ0CvumltYA2mxhINzc3LG2S3FQ4yZCn7VITSkDRKn1hoPh
+          qF8DIJB4JhZ/T3Cf9HVpu/L6iYjmVCKDo+HorDseKg5STKc+u0hjpfHI+jnzOMXlZ/3D065a/JDb
+          o0x7RaXa6aA7HqeUmY+tugfo70itLvkCQDth+e0MOPvIvUMOhPAZRYeeQPBl6BBKjbtajbvb1m5J
+          jegksYYCuFyYKFwUXRoJBFoFE88ybdA4ZK7EvNFVV/bwvP/m8rg77pukNjwmNcJgd1KrlRldcRlX
+          WX16Usoyzr7N03yENDJK4Jg10nKu8l0bBfxp/RVM/ExMn93joe0F9+Ts4c9/pLczhkp8IHBbEsX2
+          6RXzH56h+LWC4yq7xr9krN/v2xrAtUcZ5Os/RzjYn5SVGogF7HlxB+41t90kwkg65nN2xn2fl8Iz
+          6h2pG8SnsbyASJ/E5BXZwtrjjz8wmcGDH9gd1hVqTyk0xAD69dw8vyXUx1hZr1hsCbY9x2q1AG17
+          29XqZQmEO6liXSxtqJs4qMdnB/hsDSmHBCsRoOnVEYQ/lM4ikzBGwdpb25dwhMnq2jkPEr2RoXd8
+          QXYnpLnk2STbziTPktVYnxonc26tC1vbyhgIl/rM/vECjPbcdibHB+Q//ybPPdgTaPV2TdJie1Ym
+          hlmN+cgXYzua70t5r1EclaokmmLgjaCiY/wGKjQsGC0CBwaYHHEfXhn6xu72xqfDN5cYl/qjd5e9
+          k+6b4/6huYa1f+OjPajctyEjwfL+LSjUOIDIxqK7MxrQKdSO/Z/Ho+7loP+2P7CgpDXJfgf+rHKL
+          8bCfzO+i1x30LXB3RzHEivkDdksDLaIeBX71ErIu+ibevMCFoEO198PzLHI0GrWKkTIf1yBYuniF
+          qQr7aCNUHnl0C50hViqFCtaW2CgXYU+KdSj6q4AkJXzldlsO5sj6VmsTQn3mdCtJ5YZGRe8H8Qda
+          liJBEZlZDC++zyPFuvc6o/SoO0OrntB4dkbD77NkRQMvEtyzE8l9G7PNqyxEFTlAPXQQVVmodKCw
+          i2u8L+lGp34z71o+sx2t8vjcfrTKp9qQOp2N7a/VkH5gr0/pSBFc8Ftji8+xLSS4iR1wYR9B4S8P
+          kgk0PeWXysxQLaaJye6JJJCHYhEMqHRnj9NiFsOy/kk9pboW0ueBDSFyZtOreLm6+NwV658DotY/
+          57rS3HXwgFAn7a70KQj5tM8aqbIH+2N5lOH29VvhQ9PklwhLLaXzMcIBm2i6+uN0uin8KNmyEXTW
+          uT8L3Iskwoq9Q/rHg/R6n+hhwlr6nxQvVNPersKBU9RTLkhxGYAOl7X22s5HyE5UI7L5KFmUN6a5
+          BpovXhDsWH+HF4x4zM/aWGy3oaXzOERpCDgQgkMMJHuOaZMXzXXqW+2I95xVVUyg42UKwmrwAbEz
+          1S+EY0izAvacz6lS1IazhdVPfaMF1dDmygwnNddPWMKq6it9cKIerJ/oqFJpAPtWoQMVjHLAauGu
+          FqAR8u0aq7hrrGLWzDmCQ7HIZV2ghbRhtCaFBLncY1wRCnBakGmV/qQg00lFAMR4Yw2cH5epfG4U
+          R00nbOhqdItSpIgIlsxaO+XnM3i+gKRN86ICrTWDMjkTF1u2WX7ek1ys7xTbGWR+Com3XmWgT54t
+          13flJeUiKyMaQI1rpKZskIUJ4rUnuXxqzhFWFDpLqeorVKm9MpZF4nzGsybYQdEoQwukqpMFXsLf
+          WUHt7pUtgvN8naFXFThlheSDbhK2HDUZ2tqxWhtL70CHhoiPZTCOzZKAg2OSKRNzHOTRDtQFONBj
+          JA1aWKMkOGOLONRlPheWChQ6HsQsiNUAboruu2D0hinvX9dkH+st7gy/Q4rVCtYaFgk7pDjyKo2Z
+          jgf9iw3Hnvqp3Gco4e3m5Mbwf6klF+Pa+6dPoVy1dENuQe2kKdQMqGREkBwL9jzQlV/HCxrq9xgi
+          9lTQSG/aO06FNnK7aYuuu21Ya6pQm6MVbK5CtCpL8ar66iRHD4S3U+DKohsOusWXLKIkTP78F5ny
+          P/9JogSkjhjh0HaoIoAYUMDHqp3RxuCB6ycxhZrF9+nSjB7elbYpG9YkIfDSjb8viAdmhpIXgjt0
+          MpKrJglMRH5LIPS7NBZweBILoATwhGB+KilUuzkmSlsV8sV3hPog0RyqDg7VK0FJ/W9FxOEBxadC
+          UaeIsstupdTiMpU6GI6hoTQxMjP/4rw3yfflR633lZioLa/HIkVeJjE2th3w0Ep2Mslzgi+U6YqA
+          Kbs7uy2DoML78+GwDmJ4huektevg9AASWAsb7VwExXZ5W5kvJcgkXB+rwbCRCH/uECXM6pt32Zsv
+          6gci9cGjufzu8XkdwSqXz+0JVjlVuoLWZmdr82t1BR/cbdkXQA+yubYv2NvGwSJOepyVSU/a2uJ4
+          Afp34wy7yiM14bB/6L+7PB8Nj06xl1cvVHN3GkyEra7OIzGB2mzAbphvd9/20vsTqE4qA4mHYoec
+          R0HuMQGoynmnY+x+gMOq6OAOx9bGHHzeLEWFWLIYAgnTZBgJwPkxCsUugwwDfZOKKBzCTKJDmzGj
+          kbfA8AcQD0Uc8yuQtOLiwO8NRBKQKOWMYyx3MtWjM4vgpZr46Us97dPXOOYqMEsPhj6XMV1+B1w5
+          7cGdukOqjNrUvvi/KQawZHNj3D22SC0l1JJ0yLN7dWEHwBtnp8uTPNzqm3Ry+VrfwWnUELN0Hhtg
+          0qO+f0Xda0M9ye4s6P4Dzwf4uFfjGQjq2b4QYI/iXIq6MqF+NhNWSsvHyksllyfK+WpI++nkcsPZ
+          tFoA5w1nxwI3y/CMyYQG2BWIq18xmN0XSyVdR0DbGktlaVASjkUyZ6pBi7BEJdY355BnygDyGIcA
+          G3jco5h+9CdXTF0eKOHbDInAWrUfRI0uAY2+FKqeyb8zQC0TcvdazfDVkTsknZlk7FmMH9li+b2a
+          vKgRageLHLND1Beh+4IvgKyZqRH/kNtTnqE6ASZdn5Ml+I30QSwmUj3AjKkCEVypSiAQRJAA1Bix
+          6VTAHfRekHdZQRm80KBVy7RUEXHpaGZ6nnIMeVX9vqenwcr/0HHW4CF1njQ+nZ2e9cfvzvuXb08P
+          +8NL9Qkid5v1RBClyqPI1O+V0KVQhBIb5Vt71D/+cdAdXfaGh/3ehakhi2eJV791Ayy+hN9KkLYn
+          ahAMnQmXNo8zq4PzwH2KR+ZhXIhtGtzhpzH85Cptht8CYhUsrPRLzEMxCitUCqgGYyzachCa1f8K
+          WBKqL+WZ0taSLZM/DVGrynsJw8Fxj4YUQi+XnMVgojyO2WlIyV+DmC4OoIhx2SH9W5eFuq66V4EU
+          3u530KUlDxK2XgQFIxDBBqij63QDbwRHu8i0ZcRZPI+X0Ry8DaqqQ5Fc+cwwzazLJ/HqFhUlPqyC
+          YKZ6WN+vGO8k9ceuCxGCRaokBUM+VS8vUt8cBv5d9hTjth1D+S7jn7icGTW3badD2pr5QaLh2c/2
+          VIipz9R31ZJ06almC5tP+vNQooEQsgUyuFzv5Nk/nBisU6kLLFIOaQsVuCwyS/8WQln2FfR+VWt/
+          RRCo/+VQTTWuWsy1tlhAba7QqjDZ9fk0wLZGT5/AxrPsvYbqCkGZqUqKj2F/AWZZgfsHrF8I7aom
+          +lQj6xZ9n7wsy1bOEiZ4RxTLYfQGdXWfwwv/SSktvZbCApD3FdKL4n1KysbPFHmiXmZETHNASm+g
+          WxUfzt/1/0/+LmSgvOrM1FL5yLU2RKcVZhrx12lufYgDNRYiG1mDxnwXG79FVf7T6Ml/Abuzad1o
+          KAAA
+          FINE
+          gunzip fix.patch.gz
+          patch -p2 --batch -d PixelLogCam < fix.patch
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
